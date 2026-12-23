@@ -34,7 +34,7 @@ def results(rows):
 movies=dataset("movies").drop_duplicates("movie_id").dropna(subset=["release_year","title"]).copy()
 movies["release_year"]=movies.release_year.astype(int)
 movies["label"]=movies.title+" ("+movies.release_year.astype(str)+") #"+movies.movie_id.astype(str)
-st.sidebar.caption("[Dataset source · CineLens](https://github.com/AyushRaj2506/CineLens)")
+st.sidebar.caption("[The Movies Dataset](https://www.kaggle.com/datasets/rounakbanik/the-movies-dataset) · TMDB metadata")
 st.sidebar.title("CineLens")
 view=st.sidebar.radio("Workspace",["Overview","Discover","Box office","Cast & directors","Genres & themes","World cinema","Compare"])
 lo,hi=int(movies.release_year.min()),int(movies.release_year.max())
